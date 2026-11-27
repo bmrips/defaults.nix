@@ -1,24 +1,29 @@
 {
-  config,
   dlib,
+  flake-parts-lib,
   lib,
-  pkgs,
   ...
 }:
 
-let
-  cfg = config.ecosystems.java;
-in
 {
-  options.ecosystems.java = {
-    enable = lib.mkEnableOption "tools for Java development" // {
-      default = dlib.hasFileWithExtension "java";
-    };
-    withJavaFX = lib.mkEnableOption "JavaFX";
-  };
+  options.perSystem = flake-parts-lib.mkPerSystemOption (
+    { config, pkgs, ... }:
 
-  config = lib.mkIf cfg.enable {
-    make-shells.default.packages = [ (pkgs.openjdk.override { enableJavaFX = cfg.withJavaFX; }) ];
-    treefmt.programs.google-java-format.enable = dlib.mkDefault true;
-  };
+    let
+      cfg = config.ecosystems.java;
+    in
+    {
+      options.ecosystems.java = {
+        enable = lib.mkEnableOption "tools for Java development" // {
+          default = dlib.hasFileWithExtension "java";
+        };
+        withJavaFX = lib.mkEnableOption "JavaFX";
+      };
+
+      config = lib.mkIf cfg.enable {
+        make-shells.default.packages = [ (pkgs.openjdk.override { enableJavaFX = cfg.withJavaFX; }) ];
+        treefmt.programs.google-java-format.enable = dlib.mkDefault true;
+      };
+    }
+  );
 }

@@ -11,7 +11,8 @@ inputs:
     "${inputs.wrappers}/parts.nix"
     ./lib.nix
     ./wrappers
-  ];
+  ]
+  ++ inputs.import-tree.leaves ./modules;
 
   flake.overlays.default =
     final: prev:
@@ -41,15 +42,10 @@ inputs:
     };
 
   perSystem = { system, ... }: {
-    _module.args = {
-      pkgs = import inputs.nixpkgs {
-        inherit system;
-        overlays = [ self.overlays.default ];
-      };
-      root = self.outPath;
+    _module.args.pkgs = import inputs.nixpkgs {
+      inherit system;
+      overlays = [ self.overlays.default ];
     };
-
-    imports = inputs.import-tree.leaves ./modules;
 
     # Do not wire the wrappers into the `packages` output automatically.
     wrappers.control_type = "build";

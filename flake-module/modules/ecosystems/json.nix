@@ -1,25 +1,30 @@
 {
-  config,
   dlib,
+  flake-parts-lib,
   lib,
-  pkgs,
   ...
 }:
 
-let
-  cfg = config.ecosystems.json;
-in
 {
-  options.ecosystems.json.enable = lib.mkEnableOption "tools for JSON development" // {
-    default = dlib.hasFileWithExtension "json";
-  };
+  options.perSystem = flake-parts-lib.mkPerSystemOption (
+    { config, pkgs, ... }:
 
-  config = lib.mkIf cfg.enable {
-    make-shells.default.packages = [ pkgs.jaq ];
-    pre-commit.settings.hooks.check-json.enable = dlib.mkDefault true;
-    treefmt.programs.jq = {
-      enable = true;
-      package = pkgs.jaq;
-    };
-  };
+    let
+      cfg = config.ecosystems.json;
+    in
+    {
+      options.ecosystems.json.enable = lib.mkEnableOption "tools for JSON development" // {
+        default = dlib.hasFileWithExtension "json";
+      };
+
+      config = lib.mkIf cfg.enable {
+        make-shells.default.packages = [ pkgs.jaq ];
+        pre-commit.settings.hooks.check-json.enable = dlib.mkDefault true;
+        treefmt.programs.jq = {
+          enable = true;
+          package = pkgs.jaq;
+        };
+      };
+    }
+  );
 }

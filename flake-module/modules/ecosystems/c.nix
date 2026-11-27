@@ -1,31 +1,35 @@
 {
-  config,
   dlib,
+  flake-parts-lib,
   lib,
-  pkgs,
   ...
 }:
 
 {
-  options.ecosystems.c.enable = lib.mkEnableOption "tools for C development" // {
-    default = dlib.hasFileWithExtension [
-      "c"
-      "c++"
-      "cpp"
-      "h"
-    ];
-  };
+  options.perSystem = flake-parts-lib.mkPerSystemOption (
+    { config, pkgs, ... }:
+    {
+      options.ecosystems.c.enable = lib.mkEnableOption "tools for C development" // {
+        default = dlib.hasFileWithExtension [
+          "c"
+          "c++"
+          "cpp"
+          "h"
+        ];
+      };
 
-  config = lib.mkIf config.ecosystems.c.enable {
-    git.attributes = [
-      "*.c diff=cpp"
-      "*.c++ diff=cpp"
-      "*.cpp diff=cpp"
-      "*.h diff=cpp"
-    ];
-    make-shells.default.packages = with pkgs; [
-      man-pages
-      man-pages-posix
-    ];
-  };
+      config = lib.mkIf config.ecosystems.c.enable {
+        git.attributes = [
+          "*.c diff=cpp"
+          "*.c++ diff=cpp"
+          "*.cpp diff=cpp"
+          "*.h diff=cpp"
+        ];
+        make-shells.default.packages = with pkgs; [
+          man-pages
+          man-pages-posix
+        ];
+      };
+    }
+  );
 }

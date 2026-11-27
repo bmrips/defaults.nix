@@ -44,5 +44,4 @@ let
 in
 {
   _module.args.dlib = dlib;
-  perSystem._module.args.dlib = dlib;
 }

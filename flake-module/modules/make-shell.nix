@@ -1,5 +1,7 @@
-{ dlib, pkgs, ... }:
+{ dlib, ... }:
 
 {
-  make-shells.default.stdenv = dlib.mkDefault pkgs.stdenvNoCC;
+  perSystem = { pkgs, ... }: {
+    make-shells.default.stdenv = dlib.mkDefault pkgs.stdenvNoCC;
+  };
 }

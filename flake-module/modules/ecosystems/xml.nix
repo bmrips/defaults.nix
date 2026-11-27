@@ -1,17 +1,23 @@
 {
-  config,
   dlib,
+  flake-parts-lib,
   lib,
   ...
 }:
 
 {
-  options.ecosystems.xml.enable = lib.mkEnableOption "tools for XML development" // {
-    default = dlib.hasFileWithExtension "xml";
-  };
+  options.perSystem = flake-parts-lib.mkPerSystemOption (
+    { config, ... }:
 
-  config = lib.mkIf config.ecosystems.xml.enable {
-    pre-commit.settings.hooks.check-xml.enable = dlib.mkDefault true;
-    treefmt.programs.xmllint.enable = dlib.mkDefault true;
-  };
+    {
+      options.ecosystems.xml.enable = lib.mkEnableOption "tools for XML development" // {
+        default = dlib.hasFileWithExtension "xml";
+      };
+
+      config = lib.mkIf config.ecosystems.xml.enable {
+        pre-commit.settings.hooks.check-xml.enable = dlib.mkDefault true;
+        treefmt.programs.xmllint.enable = dlib.mkDefault true;
+      };
+    }
+  );
 }
