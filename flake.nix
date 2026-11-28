@@ -26,15 +26,16 @@
       imports = [
         flakeModule
         ./pkgs-lib.nix
+        ./wrappers
       ];
 
       systems = inputs.nixpkgs.lib.systems.flakeExposed;
 
       flake = { inherit flakeModule; };
 
-      perSystem = { lib, pkgs, ... }: {
-        direnv.watchedDirectories = [ "flake-module/" ];
-        packages = lib.intersectAttrs inputs.self.wrappers pkgs.defaults;
-      };
+      perSystem.direnv.watchedDirectories = [
+        "flake-module/"
+        "wrappers/"
+      ];
     };
 }

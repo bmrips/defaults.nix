@@ -1,17 +1,20 @@
 {
+  config,
   dlib,
   flake-parts-lib,
   lib,
   ...
 }:
 
+let
+  name = "nix-flake-check";
+in
 {
   options.perSystem = flake-parts-lib.mkPerSystemOption (
     { config, pkgs, ... }:
 
     let
       yaml = pkgs.defaults.formats.yaml_1_2 { };
-      name = "nix-flake-check";
     in
     {
       options.ecosystems.github = {
@@ -89,24 +92,17 @@
         in
         lib.mkIf config.ecosystems.github.enable {
           files.file.".github/workflows/${name}.yaml".source = workflowFile;
-
           pre-commit.settings.hooks = dlib.mkDefault {
             actionlint.enable = true;
-            zizmor = {
-              enable = true;
-              package =
-                let
-                  # We need an even higher priority here since the package is
-                  # implicitly set by the wrappers integration already.
-                  prio = (dlib.defaultOverridePriority - lib.modules.defaultOverridePriority) / 2;
-                  package = pkgs.defaults.zizmor.wrap {
-                    settings.rules.ref-version-mismatch.ignore = [ "${name}.yaml" ];
-                  };
-                in
-                lib.mkOverride prio package;
-            };
+            zizmor.enable = true;
           };
         };
     }
   );
+
+  config.flake.wrapperOverrides.zizmor =
+    { system, ... }:
+    lib.mkIf config.allSystems.${system}.ecosystems.github.enable {
+      settings.rules.ref-version-mismatch.ignore = [ "${name}.yaml" ];
+    };
 }
