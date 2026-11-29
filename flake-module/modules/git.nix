@@ -31,7 +31,9 @@
       config = {
 
         files.file = {
-          ".gitattributes".text = lib.concatLines cfg.attributes;
+          ".gitattributes" = lib.mkIf (cfg.attributes != [ ]) {
+            text = lib.concatLines cfg.attributes;
+          };
         }
         // lib.mapAttrs' (dir: patterns: {
           name = "${dir}/.gitignore";
