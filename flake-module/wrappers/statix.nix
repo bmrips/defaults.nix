@@ -3,7 +3,6 @@
   final,
   lib,
   prev,
-  wlib,
   ...
 }:
 
@@ -11,8 +10,6 @@ let
   toml = final.formats.toml { };
 in
 {
-  imports = [ wlib.modules.default ];
-
   options.settings = lib.mkOption {
     description = "Settings for `statix`, written to `statix.toml`.";
     default = { };

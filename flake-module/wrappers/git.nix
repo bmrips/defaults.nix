@@ -2,13 +2,10 @@
   config,
   lib,
   prev,
-  wlib,
   ...
 }:
 
 {
-  imports = [ wlib.modules.default ];
-
   options.settings = lib.mkOption {
     description = "Configuration parameters that will be passed to the `-c` flag.";
     default = { };

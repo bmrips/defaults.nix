@@ -1,10 +1,6 @@
-{ prev, wlib, ... }:
+{ prev, ... }:
 
 {
-  imports = [ wlib.modules.default ];
-
-  config = {
-    aliases = [ "jq" ];
-    package = prev.jaq;
-  };
+  aliases = [ "jq" ];
+  package = prev.jaq;
 }

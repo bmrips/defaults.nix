@@ -8,7 +8,7 @@ let
       path' = ./. + "/${path}";
     in
     {
-      ${name} = { pkgs, ... }: {
+      ${name} = { pkgs, wlib, ... }: {
         _module.args = {
           inherit dlib;
           # NOTE: Use `_module.args` since nix-wrapper-modules can not yet
@@ -17,7 +17,10 @@ let
           final = lib.mkDefault pkgs;
           prev = lib.mkDefault pkgs;
         };
-        imports = [ path' ];
+        imports = [
+          wlib.modules.default
+          path'
+        ];
       };
     };
 in

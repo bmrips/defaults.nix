@@ -9,8 +9,6 @@
 }:
 
 {
-  imports = [ wlib.modules.default ];
-
   options.plugins = lib.mkOption {
     description = "Plugins to be installed.";
     example = lib.literalExpression "ps: [ ps.mdformat-gfm ]";

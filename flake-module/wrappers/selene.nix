@@ -3,7 +3,6 @@
   final,
   lib,
   prev,
-  wlib,
   ...
 }:
 
@@ -24,8 +23,6 @@ let
   ];
 in
 {
-  imports = [ wlib.modules.default ];
-
   options = {
     settings = lib.mkOption {
       description = "Settings for `selene`, written to `selene.toml`.";

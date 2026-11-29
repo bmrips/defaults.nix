@@ -4,7 +4,6 @@
   final,
   lib,
   prev,
-  wlib,
   ...
 }:
 
@@ -12,8 +11,6 @@ let
   yaml = final.defaults.formats.yaml_1_2 { };
 in
 {
-  imports = [ wlib.modules.default ];
-
   options.settings = lib.mkOption {
     description = "Settings for `latexindent`, written to `latexindent.yaml`.";
     default = { };

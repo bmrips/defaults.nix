@@ -4,7 +4,6 @@
   final,
   lib,
   prev,
-  wlib,
   ...
 }:
 
@@ -90,8 +89,6 @@ let
       );
 in
 {
-  imports = [ wlib.modules.default ];
-
   options.settings = lib.mkOption {
     description = "Settings for `chktex`, written to `.chktexrc`.";
     default = { };

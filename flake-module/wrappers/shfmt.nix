@@ -1,18 +1,9 @@
-{
-  dlib,
-  prev,
-  wlib,
-  ...
-}:
+{ dlib, prev, ... }:
 
 {
-  imports = [ wlib.modules.default ];
-
-  config = {
-    flags = dlib.mkDefault {
-      "--indent" = toString 4;
-      "--simplify" = true;
-    };
-    package = prev.shfmt;
+  flags = dlib.mkDefault {
+    "--indent" = toString 4;
+    "--simplify" = true;
   };
+  package = prev.shfmt;
 }

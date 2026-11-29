@@ -4,13 +4,10 @@
   final,
   lib,
   prev,
-  wlib,
   ...
 }:
 
 {
-  imports = [ wlib.modules.default ];
-
   options.settings = lib.mkOption {
     description = "Settings for `shellcheck`, written to `shellcheckrc`.";
     default = { };

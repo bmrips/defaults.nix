@@ -4,7 +4,6 @@
   final,
   lib,
   prev,
-  wlib,
   ...
 }:
 
@@ -12,8 +11,6 @@ let
   toml = final.formats.toml { };
 in
 {
-  imports = [ wlib.modules.default ];
-
   options.settings = lib.mkOption {
     description = "Settings for `stylua`, written to `stylua.toml`.";
     default = { };
