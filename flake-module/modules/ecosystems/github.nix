@@ -88,8 +88,6 @@
           });
         in
         lib.mkIf config.ecosystems.github.enable {
-          ecosystems.yaml.enable = dlib.mkDefault true;
-
           files.file.".github/workflows/${name}.yaml".source = workflowFile;
 
           pre-commit.settings.hooks = dlib.mkDefault {
