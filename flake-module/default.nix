@@ -9,7 +9,6 @@ inputs:
     "${inputs.pre-commit}/flake-module.nix"
     "${inputs.treefmt}/flake-module.nix"
     "${inputs.wrappers}/parts.nix"
-    ./lib.nix
     ./wrappers
   ]
   ++ inputs.import-tree.leaves ./modules;
