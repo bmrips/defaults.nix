@@ -14,11 +14,9 @@ inputs:
   ]
   ++ inputs.import-tree.leaves ./modules;
 
-  flake.overlays.default =
+  flake.overlays.wrappers =
     final: prev:
     let
-      inherit (final.stdenv.hostPlatform) system;
-      legacyPackages = inputs.self.legacyPackages.${system};
       wrappers = builtins.mapAttrs (
         _: w:
         w.wrap {
@@ -33,7 +31,7 @@ inputs:
     {
       inherit wrappers;
       defaults =
-        legacyPackages
+        prev.defaults or { }
         // lib.removeAttrs wrappers [
           # These wrappers don't set any defaults.
           "git"
@@ -44,7 +42,10 @@ inputs:
   perSystem = { system, ... }: {
     _module.args.pkgs = import inputs.nixpkgs {
       inherit system;
-      overlays = [ self.overlays.default ];
+      overlays = [
+        inputs.self.overlays.pkgsLib
+        self.overlays.wrappers
+      ];
     };
 
     # Do not wire the wrappers into the `packages` output automatically.

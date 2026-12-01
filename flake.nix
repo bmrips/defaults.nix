@@ -23,14 +23,16 @@
       flakeModule = import ./flake-module inputs;
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [ flakeModule ];
+      imports = [
+        flakeModule
+        ./pkgs-lib.nix
+      ];
 
       systems = inputs.nixpkgs.lib.systems.flakeExposed;
 
-      flake.flakeModule = flakeModule;
+      flake = { inherit flakeModule; };
 
       perSystem = { lib, pkgs, ... }: {
-        imports = [ ./pkgs-lib.nix ];
         direnv.watchedDirectories = [ "flake-module/" ];
         packages = lib.intersectAttrs inputs.self.wrappers pkgs.defaults;
       };
