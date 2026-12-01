@@ -1,7 +1,7 @@
 { dlib, lib, ... }:
 
-let
-  wrapModule = path: _type: {
+{
+  flake.wrappers = lib.mapAttrs' (path: _type: {
     name = lib.removeSuffix ".nix" path;
     value = { pkgs, wlib, ... }: {
       _module.args = {
@@ -14,15 +14,8 @@ let
       };
       imports = [
         wlib.modules.default
-        (./. + "/${path}")
+        (./modules + "/${path}")
       ];
     };
-  };
-in
-{
-  flake.wrappers = lib.pipe ./. [
-    builtins.readDir
-    (lib.filterAttrs (path: _: path != "default.nix"))
-    (lib.mapAttrs' wrapModule)
-  ];
+  }) (builtins.readDir ./modules);
 }
