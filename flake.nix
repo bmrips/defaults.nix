@@ -20,7 +20,7 @@
   outputs =
     inputs:
     let
-      flakeModule = import ./flake-module inputs;
+      flakeModule = inputs.nixpkgs.lib.modules.importApply ./flake-module inputs;
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
