@@ -26,7 +26,7 @@
     flags."-c" =
       let
         nonEmptySections = lib.filterAttrsRecursive (_: v: v != { }) config.settings;
-        mkValue = x: if builtins.isBool x then if x then "=" else "" else "=${toString x}";
+        mkValue = x: if builtins.isBool x then (if x then "" else "=") else "=${toString x}";
         mkConfig = p: v: lib.concatStringsSep "." p + mkValue v;
       in
       lib.mapAttrsToListRecursive mkConfig nonEmptySections;
