@@ -21,7 +21,7 @@
         make-shells.default.packages = [ pkgs.jaq ];
         pre-commit.settings.hooks.check-json.enable = dlib.mkDefault true;
         treefmt.programs.jq = {
-          enable = true;
+          enable = dlib.mkDefault true;
           package = pkgs.jaq;
         };
       };
