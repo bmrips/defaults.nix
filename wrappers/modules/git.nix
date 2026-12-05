@@ -27,9 +27,14 @@
       let
         nonEmptySections = lib.filterAttrsRecursive (_: v: v != { }) config.settings;
         mkValue = x: if builtins.isBool x then (if x then "" else "=") else "=${toString x}";
-        mkConfig = p: v: lib.concatStringsSep "." p + mkValue v;
+        mkConfig =
+          path: value:
+          let
+            key = lib.concatStringsSep "." path;
+          in
+          map (v: key + mkValue v) (lib.toList value);
       in
-      lib.mapAttrsToListRecursive mkConfig nonEmptySections;
+      lib.flatten (lib.mapAttrsToListRecursive mkConfig nonEmptySections);
 
     package = prev.git;
   };
