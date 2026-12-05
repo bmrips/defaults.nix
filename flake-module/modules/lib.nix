@@ -28,6 +28,12 @@ let
 
     mkDefault = dlib.mkOverride dlib.defaultOverridePriority;
 
+    # Like `lib.mkOverride` but pushes the priority override into the leaves of
+    # the configuration tree. This allows merging configuration per path instead
+    # of per tree.
+    #
+    # Note that the priority override is discarded on list nodes to retain their
+    # merge behaviour.
     mkOverride =
       prio:
       let
