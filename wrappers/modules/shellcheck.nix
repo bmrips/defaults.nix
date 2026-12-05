@@ -25,7 +25,7 @@
           lib.concatLines
         ];
       in
-      lib.mkIf (config.settings != { }) (final.writeText "stylua.toml" text);
+      lib.mkIf (config.settings != { }) (final.writeText "shellcheckrc" text);
     package = prev.shellcheck;
     settings = dlib.mkDefault {
       shell = "bash";
