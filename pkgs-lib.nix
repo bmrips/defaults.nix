@@ -53,9 +53,9 @@
         pkgs.writeShellApplication (
           args
           // {
-            extraShellCheckFlags = args.extraShellCheckFlags or [ ] ++ [
-              "--enable=${lib.concatStringsSep "," optionalChecks}"
-            ];
+            extraShellCheckFlags =
+              args.extraShellCheckFlags or [ ]
+              ++ lib.optional (optionalChecks != [ ]) "--enable=${lib.concatStringsSep "," optionalChecks}";
           }
         );
     };
