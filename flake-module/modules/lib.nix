@@ -3,13 +3,15 @@
 let
   root = self.outPath;
 
+  files = lib.filesystem.listFilesRecursive root;
+
   dlib = {
 
     hasDirectory = path: lib.filesystem.pathIsDirectory "${root}/${path}";
 
     hasFile = path: lib.filesystem.pathIsRegularFile "${root}/${path}";
 
-    hasFileWith = pred: lib.any pred (lib.filesystem.listFilesRecursive root);
+    hasFileWith = pred: lib.any pred files;
 
     hasExtension =
       exts:
