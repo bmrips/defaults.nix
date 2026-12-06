@@ -52,7 +52,7 @@
         ];
     };
 
-  perSystem = { lib, pkgs, ... }: {
+  perSystem = { pkgs, ... }: {
     # Wire the wrappers manually since their full potential is only unlocked
     # through the overlay.
     wrappers.control_type = "build";
