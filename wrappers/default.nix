@@ -26,7 +26,7 @@
     };
   }) (builtins.readDir ./modules);
 
-  flake.overlays.wrappers =
+  flake.overlays.default = lib.composeExtensions inputs.self.overlays.pkgsLib (
     final: prev:
     let
       wrappers = builtins.mapAttrs (
@@ -44,12 +44,13 @@
       inherit wrappers;
       defaults =
         prev.defaults or { }
-        // final.lib.removeAttrs wrappers [
+        // prev.lib.removeAttrs wrappers [
           # These wrappers don't set any defaults.
           "git"
           "selene"
         ];
-    };
+    }
+  );
 
   perSystem = { lib, pkgs, ... }: {
     # Wire the wrappers manually since their full potential is only unlocked
