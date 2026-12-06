@@ -60,10 +60,6 @@
         );
     };
 
-  flake.overlays.pkgsLib = final: prev: {
-    defaults = prev.defaults or { } // self.pkgsLib final;
-  };
-
   perSystem = { pkgs, ... }: {
     legacyPackages = self.pkgsLib pkgs;
   };

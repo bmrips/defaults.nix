@@ -26,9 +26,10 @@
     };
   }) (builtins.readDir ./modules);
 
-  flake.overlays.wrappers =
+  flake.overlays.default =
     final: prev:
     let
+      pkgsLib = inputs.self.pkgsLib final;
       wrappers = builtins.mapAttrs (
         _: w:
         w.wrap {
@@ -43,7 +44,7 @@
     {
       inherit wrappers;
       defaults =
-        prev.defaults or { }
+        pkgsLib
         // final.lib.removeAttrs wrappers [
           # These wrappers don't set any defaults.
           "git"

@@ -25,8 +25,7 @@ inputs:
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
         overlays = [
-          inputs.self.overlays.pkgsLib
-          inputs.self.overlays.wrappers
+          inputs.self.overlays.default
           (_final: prev: {
             defaults =
               prev.defaults // lib.mapAttrs (n: module: prev.wrappers.${n}.wrap module) config.wrapperOverrides;
