@@ -63,7 +63,7 @@ in
                   uses = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"; # v7.0.1
                   "with".persist-credentials = false;
                 }
-                { uses = "cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877"; } # v32.1.0
+                { uses = "NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e"; } # v1.1.0
               ]
               ++ nixFlakeCheckCfg.preSteps
               ++ [
