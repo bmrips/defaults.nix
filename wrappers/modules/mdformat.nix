@@ -13,6 +13,7 @@
     description = "Plugins to be installed.";
     example = lib.literalExpression "ps: [ ps.mdformat-gfm ]";
     default = _: [ ];
+    defaultText = "ps: [ ]";
     type = wlib.types.withPackagesType;
   };
 
