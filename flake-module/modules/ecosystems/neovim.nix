@@ -17,7 +17,7 @@
           settings.lints.mixed_table = "allow";
           standardLibrary = {
             base = "lua51";
-            lua_versions = [ "luajit" ];
+            lua_versions = [ "lua51" ];
             globals = {
               "assert".args = [
                 { type = "any"; }
