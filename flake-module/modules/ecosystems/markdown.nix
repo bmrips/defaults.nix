@@ -15,6 +15,10 @@
           "markdown"
           "md"
         ];
+        defaultText = ''
+          True if the flake contains a file with the `.markdown` or `.md`
+          extension, false otherwise.
+        '';
       };
 
       config = lib.mkIf config.ecosystems.markdown.enable {

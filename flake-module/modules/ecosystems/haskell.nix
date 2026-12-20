@@ -46,6 +46,10 @@
             "cabal"
             "hs"
           ];
+          defaultText = ''
+            True if the flake contains a file with the `.cabal` or `.hs` extension,
+            false otherwise.
+          '';
         };
         cabalPackage = {
           name = lib.mkOption {

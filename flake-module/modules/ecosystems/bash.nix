@@ -15,6 +15,10 @@
           "bash"
           "sh"
         ];
+        defaultText = ''
+          True if the flake contains a file with the `.bash` or `.sh` extension,
+          false otherwise.
+        '';
       };
 
       config = lib.mkIf config.ecosystems.bash.enable {

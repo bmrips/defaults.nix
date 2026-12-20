@@ -15,6 +15,10 @@
     {
       options.ecosystems.json.enable = lib.mkEnableOption "tools for JSON development" // {
         default = dlib.hasFileWithExtension "json";
+        defaultText = ''
+          True if the flake contains a file with the `.json` extension, false
+          otherwise.
+        '';
       };
 
       config = lib.mkIf cfg.enable {

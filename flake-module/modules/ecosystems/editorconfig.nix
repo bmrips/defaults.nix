@@ -12,6 +12,10 @@
         lib.mkEnableOption "tools for EditorConfig development"
         // {
           default = dlib.hasFile ".editorconfig";
+          defaultText = ''
+            True if the flake contains a `.editorconfig` file in the flake root
+            directory, false otherwise.
+          '';
         };
 
       config = lib.mkIf config.ecosystems.editorconfig.enable {

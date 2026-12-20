@@ -15,6 +15,10 @@
           "yaml"
           "yml"
         ];
+        defaultText = ''
+          True if the flake contains a file with the `.yaml` or `.yml` extension,
+          false otherwise.
+        '';
       };
 
       config = lib.mkIf config.ecosystems.yaml.enable {

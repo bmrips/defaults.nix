@@ -12,6 +12,10 @@
     {
       options.ecosystems.xml.enable = lib.mkEnableOption "tools for XML development" // {
         default = dlib.hasFileWithExtension "xml";
+        defaultText = ''
+          True if the flake contains a file with the `.xml` extension, false
+          otherwise.
+        '';
       };
 
       config = lib.mkIf config.ecosystems.xml.enable {

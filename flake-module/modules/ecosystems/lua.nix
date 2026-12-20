@@ -12,6 +12,10 @@
     {
       options.ecosystems.lua.enable = lib.mkEnableOption "tools for Lua development" // {
         default = dlib.hasFileWithExtension "lua";
+        defaultText = ''
+          True if the flake contains a file with the `.lua` extension, false
+          otherwise.
+        '';
       };
 
       config = lib.mkIf config.ecosystems.lua.enable {

@@ -19,6 +19,10 @@ in
       options.ecosystems.github = {
         enable = lib.mkEnableOption "tools for GitHub development" // {
           default = dlib.hasDirectory ".github";
+          defaultText = ''
+            True if the flake contains a `.github` directory in the flake root
+            directory, false otherwise.
+          '';
         };
 
         workflows.${name} =

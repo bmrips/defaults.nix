@@ -16,6 +16,10 @@
       options.ecosystems.java = {
         enable = lib.mkEnableOption "tools for Java development" // {
           default = dlib.hasFileWithExtension "java";
+          defaultText = ''
+            True if the flake contains a file with the `.java` extension, false
+            otherwise.
+          '';
         };
         withJavaFX = lib.mkEnableOption "JavaFX";
       };

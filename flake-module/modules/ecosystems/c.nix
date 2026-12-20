@@ -16,6 +16,10 @@
           "cpp"
           "h"
         ];
+        defaultText = ''
+          True if the flake contains a file with the `.c`, `.c++`, `.cpp`, or `.h`
+          extension, false otherwise.
+        '';
       };
 
       config = lib.mkIf config.ecosystems.c.enable {

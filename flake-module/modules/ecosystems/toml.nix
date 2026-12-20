@@ -12,6 +12,10 @@
     {
       options.ecosystems.toml.enable = lib.mkEnableOption "tools for TOML development" // {
         default = dlib.hasFileWithExtension "toml";
+        defaultText = ''
+          True if the flake contains a file with the `.toml` extension, false
+          otherwise.
+        '';
       };
 
       config = lib.mkIf config.ecosystems.toml.enable {

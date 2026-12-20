@@ -17,6 +17,10 @@
       options.ecosystems.tex = {
         enable = lib.mkEnableOption "tools for TeX development" // {
           default = dlib.hasFileWithExtension "tex";
+          defaultText = ''
+            True if the flake contains a file with the `.tex` extension, false
+            otherwise.
+          '';
         };
         root = lib.mkOption {
           description = ''
