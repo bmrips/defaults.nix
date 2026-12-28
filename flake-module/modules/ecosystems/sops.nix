@@ -16,12 +16,13 @@
           directory, false otherwise.
         '';
       };
-      config.make-shells.default.packages = lib.mkIf config.ecosystems.sops.enable [
-        pkgs.defaults.git
-        pkgs.sops
-      ];
-      config.wrapperOverrides = lib.mkIf config.ecosystems.sops.enable {
-        git.settings.diff.sops.textconv = dlib.mkDefault "sops decrypt";
+
+      config = lib.mkIf config.ecosystems.sops.enable {
+        make-shells.default.packages = [
+          pkgs.defaults.git
+          pkgs.sops
+        ];
+        wrapperOverrides.git.settings.diff.sops.textconv = dlib.mkDefault "sops decrypt";
       };
     }
   );
