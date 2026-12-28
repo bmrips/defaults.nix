@@ -42,7 +42,14 @@ let
           if builtins.isList v then
             v
           else if builtins.isAttrs v && !lib.isDerivation v then
-            if v._type or null == "override" then v else lib.mapAttrs (_: go) v
+            if v._type or null == "override" then
+              v
+            else if v._type or null == "if" then
+              v // { content = go v.content; }
+            else if v._type or null == "merge" then
+              v // { contents = map go v.contents; }
+            else
+              lib.mapAttrs (_: go) v
           else
             lib.mkOverride prio v;
       in
