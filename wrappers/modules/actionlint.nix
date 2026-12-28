@@ -8,7 +8,12 @@
 
 {
   config = {
-    flags."-shellcheck" = dlib.mkDefault (lib.getExe final.defaults.shellcheck);
+    flags."-shellcheck" =
+      let
+        inherit (final.wrappers) shellcheck;
+      in
+      lib.mkIf shellcheck.configuration.setsDefaults (dlib.mkDefault (lib.getExe shellcheck));
+
     package = prev.actionlint;
   };
 }

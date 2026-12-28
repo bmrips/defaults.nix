@@ -12,7 +12,7 @@
       # literals.
       #
       # See https://github.com/NixOS/nixpkgs/issues/465776 for more information.
-      formats.yaml_1_2 =
+      formats'.yaml_1_2 =
         {
           tags ? false,
         }:
@@ -45,9 +45,9 @@
         };
 
       # Enable shellcheck's optional checks as configured in its wrapper.
-      writeShellApplication =
+      writeShellApplication' =
         let
-          optionalChecks = pkgs.defaults.shellcheck.configuration.settings.enable;
+          optionalChecks = pkgs.wrappers.shellcheck.configuration.settings.enable;
         in
         args:
         pkgs.writeShellApplication (
@@ -60,9 +60,7 @@
         );
     };
 
-  flake.overlays.pkgsLib = final: prev: {
-    defaults = prev.defaults or { } // self.pkgsLib final;
-  };
+  flake.overlays.pkgsLib = final: _prev: self.pkgsLib final;
 
   perSystem = { pkgs, ... }: {
     legacyPackages = self.pkgsLib pkgs;

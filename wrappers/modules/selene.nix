@@ -8,7 +8,7 @@
 
 let
   toml = final.formats.toml { };
-  yaml = final.defaults.formats.yaml_1_2 { };
+  yaml = final.formats'.yaml_1_2 { };
 
   settingsFile = toml.generate "selene.toml" config.settings;
   settingsDir = final.linkFarm "selene-settings" [

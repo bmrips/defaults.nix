@@ -2,12 +2,18 @@
   dlib,
   inputs,
   lib,
+  self,
   ...
 }:
 
 let
   overlayModule =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      options,
+      ...
+    }:
     {
       # NOTE: Add options for distinguishing `final/prev` pkgs instances. This
       # is required for overlays and not supported yet. See:
@@ -23,6 +29,33 @@ let
       };
 
       config._module.args = { inherit (config) final prev; };
+
+      options.setsDefaults = lib.mkOption {
+        description = "Whether the wrappers sets any defaults.";
+        readOnly = true;
+        type = lib.types.bool;
+        default = lib.any (name: config.${name} != options.${name}.default) [
+          "addFlag"
+          "aliases"
+          "appendFlag"
+          "argv0"
+          "chdir"
+          "env"
+          "envDefault"
+          "filesToExclude"
+          "flags"
+          "overrides"
+          "passthru"
+          "prefixContent"
+          "prefixVar"
+          "runShell"
+          "runtimeLibs"
+          "runtimePkgs"
+          "suffixContent"
+          "suffixVar"
+          "unsetVar"
+        ];
+      };
     };
 in
 {
@@ -40,22 +73,27 @@ in
     };
   }) (builtins.readDir ./modules);
 
-  flake.overlays.default = lib.composeExtensions inputs.self.overlays.pkgsLib (
-    final: prev:
-    let
-      wrappers = lib.mapAttrs (_: w: w.wrap { inherit final prev; }) inputs.self.wrappers;
-    in
-    {
-      inherit wrappers;
-      defaults =
-        prev.defaults or { }
-        // prev.lib.removeAttrs wrappers [
-          # These wrappers don't set any defaults.
-          "git"
-          "selene"
-        ];
-    }
-  );
+  flake.lib.wrappers.mkOverlay =
+    extraModules:
+    lib.composeExtensions inputs.self.overlays.pkgsLib (
+      final: prev:
+      let
+        inherit (prev) lib;
+        wrappers = lib.mapAttrs (
+          name: module:
+          module.wrap {
+            inherit final prev;
+            imports = lib.toList (extraModules.${name} or [ ]);
+          }
+        ) inputs.self.wrappers;
+      in
+      {
+        inherit wrappers;
+        defaults = lib.filterAttrs (_: wrapper: wrapper.configuration.setsDefaults) wrappers;
+      }
+    );
+
+  flake.overlays.default = self.lib.wrappers.mkOverlay { };
 
   perSystem = { pkgs, ... }: {
     # Wire the wrappers manually since their full potential is only unlocked

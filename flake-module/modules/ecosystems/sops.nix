@@ -18,10 +18,11 @@
       };
 
       config = lib.mkIf config.ecosystems.sops.enable {
-        make-shells.default.packages = [
-          pkgs.defaults.git
-          pkgs.sops
-        ];
+        make-shells.default.packages =
+          let
+            inherit (pkgs.wrappers) git;
+          in
+          [ pkgs.sops ] ++ lib.optional git.configuration.setsDefaults git;
         wrapperOverrides.git.settings.diff.sops.textconv = dlib.mkDefault "sops decrypt";
       };
     }

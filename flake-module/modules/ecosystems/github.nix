@@ -13,7 +13,7 @@ in
     { config, pkgs, ... }:
 
     let
-      yaml = pkgs.defaults.formats.yaml_1_2 { };
+      yaml = pkgs.formats'.yaml_1_2 { };
     in
     {
       options.ecosystems.github = {
@@ -84,14 +84,20 @@ in
             };
           };
 
-          workflowFile = (yaml.generate "github-workflow-${name}.yaml" workflow).overrideAttrs (old: {
-            buildCommand = ''
-              ${old.buildCommand}
-              ${lib.getExe pkgs.defaults.actionlint} $out
-              ${lib.getExe pkgs.defaults.zizmor} $out
-              ${lib.getExe pkgs.defaults.yamlfmt} $out
-            '';
-          });
+          workflowFile =
+            let
+              actionlint = pkgs.defaults.actionlint or pkgs.actionlint;
+              zizmor = pkgs.defaults.zizmor or pkgs.zizmor;
+              yamlfmt = pkgs.defaults.yamlfmt or pkgs.yamlfmt;
+            in
+            (yaml.generate "github-workflow-${name}.yaml" workflow).overrideAttrs (old: {
+              buildCommand = ''
+                ${old.buildCommand}
+                ${lib.getExe actionlint} $out
+                ${lib.getExe zizmor} $out
+                ${lib.getExe yamlfmt} $out
+              '';
+            });
         in
         lib.mkIf config.ecosystems.github.enable {
           files.file.".github/workflows/${name}.yaml".source = workflowFile;

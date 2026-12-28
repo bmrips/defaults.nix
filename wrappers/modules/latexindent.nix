@@ -8,7 +8,7 @@
 }:
 
 let
-  yaml = final.defaults.formats.yaml_1_2 { };
+  yaml = final.formats'.yaml_1_2 { };
 in
 {
   options.settings = lib.mkOption {

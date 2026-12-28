@@ -40,23 +40,12 @@ inputs:
     };
   };
 
-  config.appliedOverlays =
+  config.appliedOverlays = lib.singleton (
+    final: prev:
     let
-      wrapperOverridesOverlay =
-        _final: prev:
-        let
-          inherit (prev.stdenv.hostPlatform) system;
-        in
-        {
-          defaults =
-            prev.defaults
-            // lib.mapAttrs (
-              n: module: prev.wrappers.${n}.wrap module
-            ) config.allSystems.${system}.wrapperOverrides;
-        };
+      inherit (prev.stdenv.hostPlatform) system;
+      inherit (config.allSystems.${system}) wrapperOverrides;
     in
-    [
-      inputs.self.overlays.default
-      wrapperOverridesOverlay
-    ];
+    inputs.self.lib.wrappers.mkOverlay wrapperOverrides final prev
+  );
 }
